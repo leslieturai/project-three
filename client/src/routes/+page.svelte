@@ -1,2 +1,9 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script>
+    import "./app.css"
+
+    import Header from "./components/Header/header.svelte";
+    import Prompts from "./components/Prompts/prompts.svelte";
+</script>
+
+<Header></Header>
+<Prompts></Prompts>
