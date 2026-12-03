@@ -63,7 +63,14 @@ PythonShell.run("./jp-parsing.py", options).then((data) => {
     }
 
     function getPartFrequency(msg_arg: (PartOfSpeech)[], part_arg: string, order: string) {
+        // Map to erase duplicates, measure frequency
+        let tempMap = msg_arg.reduce((acc, e) => acc.set(e.read()[0], (acc.get(e.read()[0]) || 0) + 1), new Map())
+        // Map to store same parts, but store each type
+        // Parts of speech are keys for types (here) and frequency (above) like they're tables
+        let typeArray = msg_arg.reduce((acc, e) => acc.set(e.read()[0], e.read()[1]), new Map())
 
+        //console.log(typeArray)
+        
 
         let targetType: string = ""
 
@@ -88,12 +95,54 @@ PythonShell.run("./jp-parsing.py", options).then((data) => {
                 break
         }
 
-        
+        // Get queried typed parts
+        function queryParts () {
+            let tempQuery: (any)[] = []
+
+            for (let [key, value] of typeArray.entries()) {
+                if (value === targetType) {
+                    tempQuery.push(key)
+                }
+            }
+            return tempQuery
+        }
+
+        function findMatchingParts () {
+            let tempParts = queryParts()
+            let target = 0
+            let matchedParts: (any)[] = []
+
+            if (order === "Count") {
+                matchedParts = [...tempMap].filter(e => tempParts.some(j => e[0].includes(j)))
+                return matchedParts.length // Shouldn't this include the frequency of each POS, too?
+            } else if (order === "Most common" || order === "Least common") {
+                matchedParts = [...tempMap].filter(e => tempParts.some(j => e[0].includes(j))).sort((a, b) => {return b[1] - a[1]})
+                if (order === "Most common") return matchedParts[0]
+                if (order === "Least common") return matchedParts[matchedParts.length - 1]
+            }  else {
+                // Wtf does this do again?
+                matchedParts = [...tempMap].filter(e => tempParts.some(j => e[0].includes(j))).sort((a, b) => {return b[1] - a[1]}).filter(k => k[1] !== 1).filter((l, i) => {
+                    if (i === 0) {
+                        target = l[1]
+                    } 
+                    
+                    if (l[1] < target) {
+                        console.log("Ending...")
+                        return
+                    } else if (l[1] == target) {
+                        return l
+                    }
+                })
+                return matchedParts
+            }
+        }
+        return findMatchingParts()
     }
 
+    createData (data)
 
-
-    createData(data)
+   let test = getPartFrequency (tempArray, "Noun", "Least common")
+    console.log(test)
     
 
 
