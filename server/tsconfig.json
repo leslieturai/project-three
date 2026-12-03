@@ -3,7 +3,7 @@
         "module": "commonjs",
         "moduleResolution": null,
         "target": "es2025",
-        "sourceMap": false
+        "sourceMap": false,
     },
     "include": ["server.ts"],
 }
