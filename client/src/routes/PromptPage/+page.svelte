@@ -20,6 +20,8 @@
         {name: "Attempt-15"},
     ])
 
+    let userText = $state()
+
 </script>
 
 
@@ -137,13 +139,33 @@
             <p class="last-written">Last written: DD/MM/YYYY</p>
         </section>
         <section class="button-group">
-            <button>Save</button>
+            <button onclick={(e) => {
+                e.preventDefault()
+                let tempURL = "http://localhost:5000/api"
+                /**
+                 * 
+                 * @param {string} str_param
+                 */
+
+                function removeLineBreaks (str_param) {
+                    return str_param.replace(/[\r\n]+/gm, "");
+                }
+
+               fetch(tempURL, {
+                        method: "GET",
+                       /*   headers: {
+                        "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(removeLineBreaks(userText)) */
+                    }
+                ).then((res) => res.json().then((data) => console.log(data)))
+            }}>Save</button> <!-- いい天気だよ、これは。 -->
             <button>Restart</button>
             <button>Show stats</button>
         </section>
     </aside>
 
-    <textarea name="" id=""></textarea>
+    <textarea name="" id="" bind:value={userText}></textarea>
 
     <aside class="right">
         {#each attempts as item}

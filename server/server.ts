@@ -1,9 +1,16 @@
 import express from "express"
-const app = express()
 import cors from "cors"
 import bodyParser from "body-parser"
 import { PythonShell } from "python-shell"
-import { create } from "node:domain"
+
+const app = express()
+
+
+
+app.use(cors())
+
+
+
 
 app.use(bodyParser.urlencoded({extended: true, limit: "10mb"}))
 
@@ -11,7 +18,18 @@ app.use(express.text({type: "/*", limit: "10mb"}))
 
 app.use(express.json({type: "/*", limit: "10mb"}))
 
+
+app.get("/api", (req, res) => {
+    console.log("Request received!")
+})
+
+app.post("/prompt-post", (req, res) => {
+    console.log("Request received!")
+})
+
+
 app.listen(5000, () => {console.log("Listening on port 5000!")})
+
 
 
 // Why did adding Type object work here?
@@ -21,7 +39,7 @@ const options: object = {args: `
 
 PythonShell.run("./jp-parsing.py", options).then((data) => {
     //console.log(data)
-    /*src: https://medium.com/@vasanthank29/running-typescript-natively-in-node-js-03850cd5440a */
+    /*src: https://medium.com/@vasanthank29/running-typescript-natively-in-node-js-03850cd5440a */ 
     let tempArray: (PartOfSpeech)[] = []
     class PartOfSpeech {
         #part: string;
@@ -39,7 +57,7 @@ PythonShell.run("./jp-parsing.py", options).then((data) => {
         }
     }
 
-    // Parse Python data, create POS data
+    // Parse Python data, create Part of Speech data
     function createData (msg_arg: (string)[]) {
         for (let i = 0; i < msg_arg.length; i++) {
             tempArray.push(
@@ -70,7 +88,6 @@ PythonShell.run("./jp-parsing.py", options).then((data) => {
         let typeArray = msg_arg.reduce((acc, e) => acc.set(e.read()[0], e.read()[1]), new Map())
 
         //console.log(typeArray)
-        
 
         let targetType: string = ""
 
