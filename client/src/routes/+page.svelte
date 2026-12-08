@@ -7,3 +7,4 @@
 
 <Header></Header>
 <Prompts></Prompts>
+<!-- Prompts need to be retrieved here, as THIS is the dashboard. Just pass the state down! -->

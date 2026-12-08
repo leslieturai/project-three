@@ -10,6 +10,7 @@
 
         test.json().then((data) => {
             prompts = data
+            
         })
         //console.log(test)
     }

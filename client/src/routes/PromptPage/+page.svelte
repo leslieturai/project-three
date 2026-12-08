@@ -1,4 +1,5 @@
 <script>
+    import { getContext, onMount } from "svelte";
     import Attempt from "../components/Attempt/attempt.svelte";
     import Header from "../components/Header/header.svelte";
 
