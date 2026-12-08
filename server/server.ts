@@ -9,12 +9,7 @@ const db = connection
 
 const app = express()
 
-
-
 app.use(cors())
-
-
-
 
 app.use(bodyParser.urlencoded({extended: true, limit: "10mb"}))
 
@@ -27,8 +22,15 @@ app.use(express.json({type: "/*", limit: "10mb"}))
     console.log("Request received!")
 }) */
 
-
-
+// Route for getting dashboard prompts
+app.get("/dashboard", (req, res) => {
+    console.log("Dashboard req received!")
+    db.query("SELECT * FROM PROMPTS", (err, db_res: any) => {
+        if (err) return console.log(err)
+        console.log(db_res)
+        res.send(db_res)
+    })
+})
 
 
 app.post("/prompt-post", (req, res) => {
@@ -37,8 +39,6 @@ app.post("/prompt-post", (req, res) => {
 
 
 app.listen(5000, () => {console.log("Listening on port 5000!")}) 
-
-
 
 // Why did adding Type object work here?
 const options: object = {args: `
@@ -50,8 +50,6 @@ const options: object = {args: `
     if (err) return console.log(err)
     console.log(res)
 }) */
-
-
 
     
 /* PythonShell.run("./jp-parsing.py", options).then((data) => {

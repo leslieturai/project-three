@@ -1,3 +1,27 @@
+<script lang="js">
+    import { onMount } from "svelte";
+    import Prompt from "../Prompt/prompt.svelte";
+
+    let prompts = $state()
+
+
+    async function get() {
+        let test = await fetch("http://localhost:5000/dashboard")
+
+        test.json().then((data) => {
+            prompts = data
+        })
+        //console.log(test)
+    }
+
+    onMount(() => {
+        get()
+    })
+    
+
+</script>
+
+
 <style>
     section {
         display: flex;
@@ -10,26 +34,23 @@
         font-size: 2rem;
     }
 
-    div.prompt-link {
-        border: 0.15rem solid black;
-        width: 25%;
-        padding: 0.5rem;
-    }
 
-    .prompt-difficulty > span {
-        color: rgb(99, 163, 3);
-    }
 </style>
 
 <section>
     <h2>Prompts</h2>
-    <div class="prompt-link">
-        <a href="../PromptPage" class="prompt-name">Prompt Name</a>
-        <p class="prompt-iteration">Iterations: 4</p>
-        <p class="prompt-difficulty">Difficulty <span>Easy</span></p>
-        <p class="prompt-date-added">Date added: DD/MM/YYYY</p>
-        <p class="last-written">Last written: DD/MM/YYYY</p>
-    </div>
+    {#if prompts !== null}
+        {#each prompts as p}
+            <Prompt prompt_name={p?.prompt_name}
+             prompt_difficulty={p?.prompt_difficulty} 
+             date_created={p?.date_created}
+             
+             ></Prompt>
+        {/each}
+    {/if}
+
+
+    
     <h2>Stats</h2>
 
 
