@@ -141,7 +141,7 @@
         <section class="button-group">
             <button onclick={(e) => {
                 e.preventDefault()
-                let tempURL = "http://localhost:5000/api"
+                let tempURL = "http://localhost:5000/prompt-post"
                 /**
                  * 
                  * @param {string} str_param
@@ -151,12 +151,14 @@
                     return str_param.replace(/[\r\n]+/gm, "");
                 }
 
-               fetch(tempURL, {
-                        method: "GET",
-                       /*   headers: {
+                console.log(removeLineBreaks(userText))
+
+               fetch (tempURL, {
+                        method: "POST",
+                         headers: {
                         "Content-Type": "application/json"
                         },
-                        body: JSON.stringify(removeLineBreaks(userText)) */
+                        body: JSON.stringify(removeLineBreaks(userText))
                     }
                 ).then((res) => res.json().then((data) => console.log(data)))
             }}>Save</button> <!-- いい天気だよ、これは。 -->

@@ -3,6 +3,10 @@ import cors from "cors"
 import bodyParser from "body-parser"
 import { PythonShell } from "python-shell"
 
+import connection from "./db.ts"
+
+const db = connection
+
 const app = express()
 
 
@@ -24,11 +28,11 @@ app.get("/api", (req, res) => {
 })
 
 app.post("/prompt-post", (req, res) => {
-    console.log("Request received!")
+    console.log(req)
 })
 
 
-app.listen(5000, () => {console.log("Listening on port 5000!")})
+app.listen(5000, () => {console.log("Listening on port 5000!")}) 
 
 
 
@@ -36,6 +40,13 @@ app.listen(5000, () => {console.log("Listening on port 5000!")})
 const options: object = {args: `
         こんにちは！いい天気ですよ！ 私はカナダ人です。日本語や、猫や、アニメや、言葉を勉強のが大好きですよ。 五年間ゆっくり日本語を勉強したりしなかったりです。日本が愛してる。
     `}
+
+
+db.query("SELECT * FROM registration", (err, res) => {
+    if (err) return console.log(err)
+    console.log(res)
+})
+
 
 PythonShell.run("./jp-parsing.py", options).then((data) => {
     //console.log(data)
