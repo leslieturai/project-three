@@ -23,9 +23,13 @@ app.use(express.text({type: "/*", limit: "10mb"}))
 app.use(express.json({type: "/*", limit: "10mb"}))
 
 
-app.get("/api", (req, res) => {
+/* app.get("/api", (req, res) => {
     console.log("Request received!")
-})
+}) */
+
+
+
+
 
 app.post("/prompt-post", (req, res) => {
     console.log(req)
@@ -42,15 +46,17 @@ const options: object = {args: `
     `}
 
 
-db.query("SELECT * FROM registration", (err, res) => {
+/* db.query("SELECT * FROM prompts", (err, res) => {
     if (err) return console.log(err)
     console.log(res)
-})
+}) */
 
 
-PythonShell.run("./jp-parsing.py", options).then((data) => {
+
+    
+/* PythonShell.run("./jp-parsing.py", options).then((data) => {
     //console.log(data)
-    /*src: https://medium.com/@vasanthank29/running-typescript-natively-in-node-js-03850cd5440a */ 
+    //src: https://medium.com/@vasanthank29/running-typescript-natively-in-node-js-03850cd5440a
     let tempArray: (PartOfSpeech)[] = []
     class PartOfSpeech {
         #part: string;
@@ -174,4 +180,4 @@ PythonShell.run("./jp-parsing.py", options).then((data) => {
     
 
 
-})
+}) */
