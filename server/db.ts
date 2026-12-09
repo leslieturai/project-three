@@ -5,7 +5,8 @@ const connection = mysql.createConnection({
     host: "localhost",
     user: "root",
     password: "329070023",
-    database: "test"
+    database: "test",
+    allowPublicKeyRetrieval: true
 })
 
 connection.connect((err) => {

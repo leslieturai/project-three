@@ -1,6 +1,7 @@
 <script lang="js">
     import { onMount } from "svelte";
     import Prompt from "../Prompt/prompt.svelte";
+    import { getPrompts, setPrompts } from "../../state/state.svelte";
 
     let prompts = $state()
 
@@ -9,8 +10,8 @@
         let test = await fetch("http://localhost:5000/dashboard")
 
         test.json().then((data) => {
-            prompts = data
-            
+            setPrompts(data)
+            prompts = getPrompts()
         })
         //console.log(test)
     }
@@ -48,6 +49,8 @@
              
              ></Prompt>
         {/each}
+        
+        <div>{JSON.stringify(prompts)}</div>
     {/if}
 
 

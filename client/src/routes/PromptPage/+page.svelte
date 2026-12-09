@@ -3,6 +3,8 @@
     import Attempt from "../components/Attempt/attempt.svelte";
     import Header from "../components/Header/header.svelte";
 
+    import { getPrompts } from "../state/state.svelte";
+
     let attempts = $state([
         {name: "Attempt-1"},
         {name: "Attempt-2"},
