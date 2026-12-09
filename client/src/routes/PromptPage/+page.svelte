@@ -27,8 +27,20 @@
     ])
 
     let userText = $state()
+    let currPrompt: any = $state()
 
     console.log(getCurrId())
+
+    onMount(() => {
+        let test = fetch("http://localhost:5000/get-prompt/:" + String(getCurrId()))
+
+        test.then((res) => {
+            res.json().then((data) => {
+                currPrompt = data[0]
+                console.log(currPrompt)
+            })
+        })
+    })
 
 
 </script>
@@ -141,7 +153,7 @@
 <main>
     <aside class="left">
         <section>
-            <h1>Title</h1>
+            <h1>{currPrompt?.prompt_name}</h1>
              <p class="prompt-iteration">Iterations: 4</p>
             <p class="prompt-difficulty">Difficulty <span>Easy</span></p>
             <p class="prompt-date-added">Date added: DD/MM/YYYY</p>

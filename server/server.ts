@@ -22,10 +22,22 @@ app.use(express.json({type: "/*", limit: "10mb"}))
     console.log("Request received!")
 }) */
 
-// Route for getting dashboard prompts
+// Request for getting dashboard prompts
 app.get("/dashboard", (req, res) => {
     console.log("Dashboard req received!")
     db.query("SELECT * FROM PROMPTS", (err, db_res: any) => {
+        if (err) return console.log(err)
+        console.log(db_res)
+        res.send(db_res)
+    })
+})
+
+
+// Request for relevant prompt-page prompt
+app.get("/get-prompt/:id", (req, res) => {
+    let tempId = req.params.id.split(":")[1]
+
+    db.query("SELECT * FROM PROMPTS WHERE prompt_id = " + JSON.stringify(tempId), (err, db_res) => {
         if (err) return console.log(err)
         console.log(db_res)
         res.send(db_res)
