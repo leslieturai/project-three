@@ -1,7 +1,11 @@
 
 
 <script>
-    let { prompt_name, prompt_difficulty, date_created } = $props()
+    import { setCurrId } from "../../state/state.svelte";
+
+
+    let { prompt_name, prompt_difficulty, date_created, prompt_id } = $props()
+
 </script>
 
 
@@ -19,7 +23,12 @@
 
 
 <div class="prompt-link">
-        <a href="../PromptPage" class="prompt-name">{prompt_name}</a>
+        <a href="../PromptPage" class="prompt-name" 
+            onclick={((e) => {
+                setCurrId(prompt_id)
+            })}
+        
+        >{prompt_name}</a>
         <p class="prompt-iteration">???</p>
         <p class="prompt-difficulty">Difficulty <span>{prompt_difficulty}</span></p>
         <p class="prompt-date-added">{date_created.slice(0, date_created.search("T"))}d</p>

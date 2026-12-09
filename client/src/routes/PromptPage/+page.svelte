@@ -1,7 +1,10 @@
-<script>
+<script lang="ts">
+
     import { getContext, onMount } from "svelte";
     import Attempt from "../components/Attempt/attempt.svelte";
     import Header from "../components/Header/header.svelte";
+
+    import { getCurrId } from "../state/state.svelte";
 
     import { getPrompts } from "../state/state.svelte";
 
@@ -24,6 +27,9 @@
     ])
 
     let userText = $state()
+
+    console.log(getCurrId())
+
 
 </script>
 
@@ -150,7 +156,7 @@
                  * @param {string} str_param
                  */
 
-                function removeLineBreaks (str_param) {
+                function removeLineBreaks (str_param: any) {
                     return str_param.replace(/[\r\n]+/gm, "");
                 }
 
