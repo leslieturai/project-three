@@ -5,7 +5,7 @@ export class Prompts {
     prompt_id!: number;
     prompt_difficulty!: string;
     date_created!: Date;
-
+    iterations!: number;
 }
 
 export class currPrompt extends Prompts {
