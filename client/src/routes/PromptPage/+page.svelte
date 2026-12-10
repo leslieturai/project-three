@@ -155,9 +155,9 @@
         <section>
             <h1>{currPrompt?.prompt_name}</h1>
              <p class="prompt-iteration">Iterations: 4</p>
-            <p class="prompt-difficulty">Difficulty <span>Easy</span></p>
-            <p class="prompt-date-added">Date added: DD/MM/YYYY</p>
-            <p class="last-written">Last written: DD/MM/YYYY</p>
+            <p class="prompt-difficulty">Difficulty: <span>{currPrompt?.prompt_difficulty}</span></p>
+            <p class="prompt-date-added">Created:{currPrompt?.date_created.split("T")[0]}</p>
+            <!-- <p class="last-written">Last written: DD/MM/YYYY</p> -->
         </section>
         <section class="button-group">
             <button onclick={(e) => {

@@ -39,7 +39,7 @@ app.get("/get-prompt/:id", (req, res) => {
 
     db.query("SELECT * FROM PROMPTS WHERE prompt_id = " + JSON.stringify(tempId), (err, db_res) => {
         if (err) return console.log(err)
-        console.log(db_res)
+        console.log(db_res) 
         res.send(db_res)
     })
 })
