@@ -61,6 +61,20 @@ app.get("/get-prompt/:id", (req, res) => {
     })
 })
 
+// Request for relevant iterations
+app.get("/get-iterations/:id", (req, res) => {
+    let tempId = req.params.id.split(":")[1]
+
+    db.query(`
+            SELECT * FROM ITERATIONS WHERE prompt_id = ${tempId}
+        `, (err, db_res) => {
+        if (err) return console.log(err)
+
+        console.log(db_res)
+        res.send(db_res)
+    })
+})
+
 
 app.post("/prompt-post", (req, res) => {
     console.log(req)

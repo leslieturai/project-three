@@ -1,43 +1,33 @@
 <script lang="ts">
 
-    import { getContext, onMount } from "svelte";
+    import { onMount } from "svelte";
     import Attempt from "../components/Attempt/attempt.svelte";
     import Header from "../components/Header/header.svelte";
 
-    import { getCurrId } from "../state/state.svelte";
-
-    import { getPrompts } from "../state/state.svelte";
-
-    let attempts = $state([
-        {name: "Attempt-1"},
-        {name: "Attempt-2"},
-        {name: "Attempt-3"},
-        {name: "Attempt-4"},
-        {name: "Attempt-5"},
-        {name: "Attempt-6"},
-        {name: "Attempt-7"},
-        {name: "Attempt-8"},
-        {name: "Attempt-9"},
-        {name: "Attempt-10"},
-        {name: "Attempt-11"},
-        {name: "Attempt-12"},
-        {name: "Attempt-13"},
-        {name: "Attempt-14"},
-        {name: "Attempt-15"},
-    ])
+    import { getAttempts, getCurrId, setAttempts } from "../state/state.svelte";
 
     let userText = $state()
     let currPrompt: any = $state()
+    let currAttempts: any = $state()
 
     console.log(getCurrId())
 
     onMount(() => {
         let test = fetch("http://localhost:5000/get-prompt/:" + String(getCurrId()))
+        let test2 = fetch("http://localhost:5000/get-iterations/:" + String(getCurrId()))
 
         test.then((res) => {
             res.json().then((data) => {
                 currPrompt = data[0]
                 console.log(currPrompt)
+            })
+        })
+
+        test2.then((res) => {
+            res.json().then((data) => {
+                console.log(data)
+                setAttempts(data)
+                currAttempts = getAttempts()
             })
         })
     })
@@ -191,8 +181,8 @@
     <textarea name="" id="" bind:value={userText}></textarea>
 
     <aside class="right">
-        {#each attempts as item}
-            <Attempt name={item.name}></Attempt>
+        {#each currAttempts as item}
+            <p>{JSON.stringify(item)}</p>
         {/each}
     </aside>
 </main>

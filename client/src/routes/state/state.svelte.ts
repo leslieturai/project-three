@@ -9,15 +9,23 @@ export class Prompts {
 }
 
 export class Iterations {
-    
+    iter_id!: string;
+    date_created!: Date;
+    prompt_id!: number;
+    content!: string;
 }
 
 export class currPrompt extends Prompts {
     curr_id!: number;
 }
 
+export class currIterations extends Iterations {
+    iterations!: any;
+}
+
 let prompts: Prompts[] = $state([]);
 let currId: number = $state(-1)
+let currAttempts: Iterations[] = $state([])
 
 
 export function getPrompts() {
@@ -38,4 +46,12 @@ export function getCurrId () {
 
 export function setCurrId (id_arg: number) {
     currId = id_arg;
+}
+
+export function setAttempts (iter_arg: Iterations[]) {
+    currAttempts = iter_arg;
+}
+
+export function getAttempts () {
+    return currAttempts
 }
