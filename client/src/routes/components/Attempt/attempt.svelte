@@ -1,5 +1,5 @@
 <script>
-    let { iter_num, iter_id, date_created, prompt_id, content } = $props()
+    let { iter_num, iter_id, date_created, prompt_id, content, clickHandler } = $props()
 </script>
 
 
@@ -7,6 +7,7 @@
     section {
         border: 0.15rem solid black;
         width: 95%;
+        cursor: pointer;
     }
 
     section p {
@@ -20,7 +21,7 @@
     }
 </style>
 
-<section>
+<section onclick={() => clickHandler(iter_id)}>
     <p>Attempt #{iter_num + 1}</p>
     <p>{date_created}</p>
 </section>

@@ -4,11 +4,13 @@
     import Attempt from "../components/Attempt/attempt.svelte";
     import Header from "../components/Header/header.svelte";
 
-    import { getAttempts, getCurrId, setAttempts } from "../state/state.svelte";
+    import { getAttempts, getCurrId, getCurrIterId, getIterContent, setAttempts, setCurrIterId } from "../state/state.svelte";
 
     let userText = $state()
     let currPrompt: any = $state()
     let currAttempts: any = $state()
+    let iterId = $state(getCurrIterId())
+    let currContent = $state("")
 
     console.log(getCurrId())
 
@@ -31,6 +33,17 @@
             })
         })
     })
+
+
+    function showIterId (clickedId: number) {
+        setCurrIterId(clickedId)
+        let tempId = getCurrIterId()
+        console.log("Current iteration is: " + tempId)
+        let tempArray = getIterContent()
+        console.log(tempArray)
+        currContent = getIterContent()
+    }
+
 
 
 </script>
@@ -178,7 +191,9 @@
         </section>
     </aside>
 
-    <textarea name="" id="" bind:value={userText}></textarea>
+    <textarea name="" id="" bind:value={userText} contenteditable="true" bind:innerHTML={currContent}>
+       
+    </textarea>
 
     <aside class="right">
         {#each currAttempts as item, i}
@@ -189,6 +204,7 @@
                 date_created={item.date_created}
                 prompt_id={item.prompt_id}
                 content={item.conent}
+                clickHandler={showIterId}
             ></Attempt>
             {/each}
     </aside>
