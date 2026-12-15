@@ -1,5 +1,5 @@
 <script>
-    let { name } = $props()
+    let { iter_num, iter_id, date_created, prompt_id, content } = $props()
 </script>
 
 
@@ -21,6 +21,6 @@
 </style>
 
 <section>
-    <p>{name}</p>
-    <p>DD/MM/YYYY</p>
+    <p>Attempt #{iter_num + 1}</p>
+    <p>{date_created}</p>
 </section>

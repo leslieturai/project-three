@@ -181,8 +181,15 @@
     <textarea name="" id="" bind:value={userText}></textarea>
 
     <aside class="right">
-        {#each currAttempts as item}
-            <p>{JSON.stringify(item)}</p>
-        {/each}
+        {#each currAttempts as item, i}
+            <!-- iter_num, iter_id, date_created, prompt_id, content -->
+            <Attempt 
+                iter_num={i}
+                iter_id={item.iter_id}
+                date_created={item.date_created}
+                prompt_id={item.prompt_id}
+                content={item.conent}
+            ></Attempt>
+            {/each}
     </aside>
 </main>
