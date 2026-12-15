@@ -70,5 +70,13 @@ export function getCurrIterId () {
 }
 
 export function getIterContent () {
-    return currAttempts.filter((e) => e.iter_id == currIterId)[0].content;
+    if (currIterId == -1 || currIterId == -2) {
+        return ""
+    } else {
+        return currAttempts.filter((e) => e.iter_id == currIterId)[0].content;
+    }
+}
+
+export function appendIteration (iter_arg: Iterations) {
+    currAttempts.push(iter_arg)
 }

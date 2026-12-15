@@ -4,9 +4,9 @@
     import Attempt from "../components/Attempt/attempt.svelte";
     import Header from "../components/Header/header.svelte";
 
-    import { getAttempts, getCurrId, getCurrIterId, getIterContent, setAttempts, setCurrIterId } from "../state/state.svelte";
+    import { appendIteration, findIteration, getAttempts, getCurrId, getCurrIterId, getIterContent, Iterations, setAttempts, setCurrIterId } from "../state/state.svelte";
 
-    let userText = $state()
+    let userText: string = $state("")
     let currPrompt: any = $state()
     let currAttempts: any = $state()
     let iterId = $state(getCurrIterId())
@@ -44,6 +44,53 @@
         currContent = getIterContent()
     }
 
+    function loadTempiteration () {
+        // Create new, temp iteration
+        let tempIteration = new Iterations
+        tempIteration.content = currContent
+        tempIteration.date_created = new Date()
+        tempIteration.iter_id = -2
+        tempIteration.prompt_id = getCurrId()
+
+        console.log(tempIteration)
+        // Clear relevant, used states
+        setCurrIterId(-1)
+        currContent = tempIteration.content // Can this really clear it?
+
+        appendIteration(tempIteration)
+        currAttempts = getAttempts() // Refresh iterations list
+
+
+    }
+
+    function saveNewIteration () {
+        // Send to server
+        // Save iteration
+        // Refresh
+
+        let tempURL = "http://localhost:5000/iter-post"
+
+        
+
+        fetch(tempURL, {
+            method: "POST",
+            body: String(findIteration(-2)[0])
+            }
+        )
+    }
+
+
+    /* 
+        Clear active iter id
+        Clear active content
+        Create new, temp attempt
+            Append to array
+        Collect data
+            Send all to server via POST
+        Process on backend
+        Save via SQL statement
+
+    */
 
 
 </script>
@@ -165,28 +212,9 @@
         <section class="button-group">
             <button onclick={(e) => {
                 e.preventDefault()
-                let tempURL = "http://localhost:5000/prompt-post"
-                /**
-                 * 
-                 * @param {string} str_param
-                 */
-
-                function removeLineBreaks (str_param: any) {
-                    return str_param.replace(/[\r\n]+/gm, "");
-                }
-
-                console.log(removeLineBreaks(userText))
-
-               fetch (tempURL, {
-                        method: "POST",
-                         headers: {
-                        "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify(removeLineBreaks(userText))
-                    }
-                ).then((res) => res.json().then((data) => console.log(data)))
+               saveNewIteration ()
             }}>Save</button> <!-- いい天気だよ、これは。 -->
-            <button>Restart</button>
+            <button onclick={(e) => loadTempiteration()}>New Iteration</button>
             <button>Show stats</button>
         </section>
     </aside>

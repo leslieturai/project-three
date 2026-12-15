@@ -80,6 +80,10 @@ app.post("/prompt-post", (req, res) => {
     console.log(req)
 })
 
+app.post("/iter-post", (req, res) => {
+    console.log(req.body)
+})
+
 
 app.listen(5000, () => {console.log("Listening on port 5000!")}) 
 
