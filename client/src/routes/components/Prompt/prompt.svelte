@@ -4,7 +4,7 @@
     import { setCurrId } from "../../state/state.svelte";
 
 
-    let { prompt_name, prompt_difficulty, date_created, prompt_id } = $props()
+    let { prompt_name, prompt_difficulty, date_created, prompt_id, iterations } = $props()
 
 </script>
 
@@ -29,7 +29,7 @@
             })}
         
         >{prompt_name}</a>
-        <p class="prompt-iteration">???</p>
+        <p class="prompt-iteration">Iterations: {iterations}</p>
         <p class="prompt-difficulty">Difficulty <span>{prompt_difficulty}</span></p>
         <p class="prompt-date-added">{date_created.slice(0, date_created.search("T"))}d</p>
         <p class="last-written">???</p>

@@ -47,6 +47,7 @@
              prompt_difficulty={p?.prompt_difficulty} 
              date_created={p?.date_created}
              prompt_id={p?.prompt_id}
+             iterations={p?.iterations}
              ></Prompt>
         {/each}
         

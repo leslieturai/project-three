@@ -32,7 +32,7 @@ app.get("/dashboard", (req, res) => {
                 ITERATIONS ON ITERATIONS.prompt_id=Prompts.prompt_id
                 ),
                 group2 AS (
-                SELECT DISTINCT ITERATIONS.prompt_id, COUNT(ITERATIONS.prompt_id) AS "Count" FROM ITERATIONS 
+                SELECT DISTINCT ITERATIONS.prompt_id, COUNT(ITERATIONS.prompt_id) AS "iterations" FROM ITERATIONS 
                 GROUP BY ITERATIONS.prompt_id
                 )
                 SELECT * FROM group1 
@@ -49,7 +49,11 @@ app.get("/dashboard", (req, res) => {
 app.get("/get-prompt/:id", (req, res) => {
     let tempId = req.params.id.split(":")[1] 
 
-    db.query("SELECT * FROM PROMPTS WHERE prompt_id = " + JSON.stringify(tempId), (err, db_res) => {
+    db.query(`WITH group1 AS 
+        ( SELECT * FROM PROMPTS WHERE prompt_id = ${tempId} ), 
+         group2 AS ( SELECT COUNT(prompt_id) AS "iterations" FROM ITERATIONS WHERE prompt_id = ${tempId}) 
+         SELECT * FROM group1, group2;`,  
+        (err, db_res) => {
         if (err) return console.log(err)
         
         console.log(db_res) 

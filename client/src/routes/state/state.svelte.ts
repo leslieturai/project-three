@@ -8,6 +8,10 @@ export class Prompts {
     iterations!: number;
 }
 
+export class Iterations {
+    
+}
+
 export class currPrompt extends Prompts {
     curr_id!: number;
 }
