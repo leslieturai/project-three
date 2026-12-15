@@ -26,17 +26,18 @@ app.use(express.json({type: "/*", limit: "10mb"}))
 app.get("/dashboard", (req, res) => {
     console.log("Dashboard req received!")
     db.query(`WITH group1 AS (
-        SELECT 
-        PROMPTS.prompt_id, PROMPTS.prompt_name, PROMPTS.prompt_difficulty, PROMPTS.date_created
-        FROM PROMPTS INNER JOIN
-        ITERATIONS ON ITERATIONS.prompt_id=Prompts.prompt_id
-        ),
-        group2 AS (
-        SELECT DISTINCT ITERATIONS.prompt_id, COUNT(ITERATIONS.prompt_id) AS "iterations" FROM ITERATIONS 
-        GROUP BY ITERATIONS.prompt_id
-        )
-        SELECT * FROM group1 
-        JOIN group2 ON group1.prompt_id=group2.prompt_id`, (err, db_res: any) => {
+                SELECT 
+                PROMPTS.prompt_id, PROMPTS.prompt_name, PROMPTS.prompt_difficulty, PROMPTS.date_created
+                FROM PROMPTS INNER JOIN
+                ITERATIONS ON ITERATIONS.prompt_id=Prompts.prompt_id
+                ),
+                group2 AS (
+                SELECT DISTINCT ITERATIONS.prompt_id, COUNT(ITERATIONS.prompt_id) AS "Count" FROM ITERATIONS 
+                GROUP BY ITERATIONS.prompt_id
+                )
+                SELECT * FROM group1 
+                JOIN group2 ON group1.prompt_id=group2.prompt_id
+                GROUP BY group1.prompt_id`, (err, db_res: any) => {
         if (err) return console.log(err)
         console.log(db_res)
         res.send(db_res)
@@ -46,7 +47,7 @@ app.get("/dashboard", (req, res) => {
 
 // Request for relevant prompt-page prompt
 app.get("/get-prompt/:id", (req, res) => {
-    let tempId = req.params.id.split(":")[1]
+    let tempId = req.params.id.split(":")[1] 
 
     db.query("SELECT * FROM PROMPTS WHERE prompt_id = " + JSON.stringify(tempId), (err, db_res) => {
         if (err) return console.log(err)

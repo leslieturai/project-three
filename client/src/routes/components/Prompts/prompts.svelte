@@ -50,7 +50,7 @@
              ></Prompt>
         {/each}
         
-        <div>{JSON.stringify(prompts)}</div>
+        <!-- <div>{JSON.stringify(prompts)}</div> --> 
     {/if}
 
 
