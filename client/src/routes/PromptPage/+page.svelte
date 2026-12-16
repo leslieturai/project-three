@@ -6,7 +6,7 @@
 
     import { appendIteration, findIteration, getAttempts, getCurrId, getCurrIterId, getIterContent, Iterations, setAttempts, setCurrIterId } from "../state/state.svelte";
 
-    let userText: string = $state("")
+    let userText = $state() // Why does making this state typeless fix the rendering issue?
     let currPrompt: any = $state()
     let currAttempts: any = $state()
     let iterId = $state(getCurrIterId())
