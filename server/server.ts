@@ -11,6 +11,10 @@ const app = express()
 
 app.use(cors())
 
+
+// Why did adding this fix the POST request???
+app.use(bodyParser.json());
+
 app.use(bodyParser.urlencoded({extended: true, limit: "10mb"}))
 
 app.use(express.text({type: "/*", limit: "10mb"}))
@@ -82,6 +86,15 @@ app.post("/prompt-post", (req, res) => {
 
 app.post("/iter-post", (req, res) => {
     console.log(req.body)
+    let tempDate = new Date() // Why does JSON.stringify work here?
+    db.query(`INSERT INTO ITERATIONS (date_created, prompt_id, content) VALUES ("2026-12-16 01:50:10", ${JSON.stringify(req.body.prompt_id)}, ${JSON.stringify(req.body.content)});`, 
+        (err, db_res) => {
+            if (err) return console.log(err)
+            console.log(db_res)
+            res.send({status: "success!"})
+    })
+
+
 })
 
 

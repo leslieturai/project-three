@@ -12,7 +12,7 @@ export class Iterations {
     iter_id!: number;
     date_created!: Date;
     prompt_id!: number;
-    content!: string;
+    content!: any;
 }
 
 export class currPrompt extends Prompts {

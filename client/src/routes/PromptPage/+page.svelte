@@ -47,7 +47,7 @@
     function loadTempiteration () {
         // Create new, temp iteration
         let tempIteration = new Iterations
-        tempIteration.content = currContent
+        tempIteration.content = userText
         tempIteration.date_created = new Date()
         tempIteration.iter_id = -2
         tempIteration.prompt_id = getCurrId()
@@ -70,13 +70,16 @@
 
         let tempURL = "http://localhost:5000/iter-post"
 
-        
+        console.log(userText)
 
         fetch(tempURL, {
             method: "POST",
-            body: String(findIteration(-2)[0])
+            headers: {
+                "Content-type": "application/json"
+            },
+            body: JSON.stringify({prompt_id: findIteration(-2)[0].prompt_id, content: userText})
             }
-        )
+        ).then((res) => res.json().then((data) => {console.log(data)}))
     }
 
 
