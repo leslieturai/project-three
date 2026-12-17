@@ -16,3 +16,4 @@ for token in textArg:
     print(
         token, token.part_of_speech()
     )
+

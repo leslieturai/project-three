@@ -63,6 +63,16 @@
 
     }
 
+    function getStats() {
+        let tempUrl = "http://localhost:5000/get-stats/:" + getCurrIterId()
+
+        fetch(tempUrl).then((res) => {
+            res.json().then((data) => {
+                console.log(data)
+            })
+        })
+    }
+
     function saveNewIteration () {
         // Send to server
         // Save iteration
@@ -81,19 +91,6 @@
             }
         ).then((res) => res.json().then((data) => {console.log(data)}))
     }
-
-
-    /* 
-        Clear active iter id
-        Clear active content
-        Create new, temp attempt
-            Append to array
-        Collect data
-            Send all to server via POST
-        Process on backend
-        Save via SQL statement
-
-    */
 
 
 </script>
@@ -218,7 +215,10 @@
                saveNewIteration ()
             }}>Save</button> <!-- いい天気だよ、これは。 -->
             <button onclick={(e) => loadTempiteration()}>New Iteration</button>
-            <button>Show stats</button>
+            <button onclick={(e) => {
+                e.preventDefault()
+                getStats()
+            }}>Show stats</button>
         </section>
     </aside>
 
